@@ -70,3 +70,19 @@ async function create(req, res) {
 
             await komik.setGenre(genres);
         }
+
+        const result = await Komik.findByPk(komik.id, {
+    include: [
+        {
+            model: Penulis,
+            as: "penulis"
+        },
+        {
+            model: Genre,
+            as: "genre",
+            through: {
+                attributes: []
+            }
+        }
+    ]
+});
